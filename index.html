@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f4f4f4; }
+        
+        /* Header Section */
+        .top-bar {
+            background: linear-gradient(180deg, #5a0000 0%, #900000 100%);
+            padding: 20px 20px 40px;
+            color: white;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .profile-info { display: flex; align-items: center; }
+        .avatar { width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; border: 1px solid rgba(255,255,255,0.3); }
+        .amount { font-size: 36px; font-weight: bold; color: #ffcc00; margin-top: 10px; }
+
+        /* Content Area - Scrollable */
+        .main-content { padding: 15px; padding-bottom: 100px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 15px; }
+        .card { background: white; padding: 15px 5px; border-radius: 18px; text-align: center; font-size: 11px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; }
+        .card img { width: 35px; margin-bottom: 8px; }
+
+        /* Promo Banner */
+        .promo-card { background: linear-gradient(90deg, #1a1a1a, #4a148c); color: white; padding: 20px; border-radius: 20px; margin-bottom: 15px; }
+        .promo-card h3 { margin: 0; font-size: 16px; }
+
+        /* Footer Navigation */
+        .footer {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: white;
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 10px 0; border-top: 1px solid #eee; z-index: 1000;
+        }
+        .nav-item { text-align: center; color: #555; font-size: 10px; flex: 1; }
+        .qr-center { position: relative; top: -20px; background: #900000; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 5px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* Prank System Screens */
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; padding: 25px; box-sizing: border-box; }
+        .input-box { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #ccc; border-radius: 12px; font-size: 18px; }
+        .btn-red { background: #900000; color: white; width: 100%; padding: 15px; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; margin-top: 15px; }
+
+        /* Prank Reveal */
+        #prank-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 5000; color: white; text-align: center; justify-content: center; flex-direction: column; align-items: center; }
+        #loader { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 4000; flex-direction: column; justify-content: center; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="header-top"><i class="fas fa-cog"></i> <span>Ahsan</span></div>
+        <div class="profile-info">
+            <div class="avatar">A</div>
+            <div><b>Ahsan</b><br><small style="opacity:0.7">Loyalty Points ></small></div>
+        </div>
+        <div class="amount"><small style="font-size:18px">Rs.</small> 500,000<small style="font-size:18px">.00</small></div>
+    </div>
+
+    <div class="main-content">
+        <div class="grid">
+            <div class="card" onclick="openScreen('method-screen')"><img src="https://img.icons8.com/fluency/48/money-transfer.png"><div>Money Transfer</div></div>
+            <div class="card"><img src="https://img.icons8.com/fluency/48/bill.png"><div>Bill Payment</div></div>
+            <div class="card"><img src="https://img.icons8.com/fluency/48/smartphone.png"><div>Load & Pack</div></div>
+        </div>
+
+        <div class="promo-card">
+            <h3>Mastercard Debit</h3>
+            <p style="font-size:11px; opacity:0.8; margin-top:5px;">Use it at any ATM or Shop in Pakistan</p>
+        </div>
+
+        <div class="grid">
+            <div class="card"><img src="https://img.icons8.com/fluency/48/bank.png"><div>Banking</div></div>
+            <div class="card"><img src="https://img.icons8.com/fluency/48/shopping-basket.png"><div>Marketplace</div></div>
+            <div class="card"><img src="https://img.icons8.com/fluency/48/star.png"><div>Govt. Pay</div></div>
+            <div class="card"><img src="https://img.icons8.com/fluency/48/bus.png"><div>Travel</div></div>
+            <div class="card"><img src="https://img.icons8.com/fluency/48/help.png"><div>Support</div></div>
+            <div class="card"><img src="https://img.icons8.com/fluency/48/menu.png"><div>More</div></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="nav-item"><i class="fas fa-home"></i><br>Home</div>
+        <div class="nav-item"><i class="fas fa-user-friends"></i><br>Agent</div>
+        <div class="qr-center"><i class="fas fa-qrcode"></i></div>
+        <div class="nav-item"><i class="fas fa-star"></i><br>Favorites</div>
+        <div class="nav-item"><i class="fas fa-percentage"></i><br>Promotions</div>
+    </div>
+
+    <div id="method-screen" class="overlay">
+        <h2 style="color:#900000"><i class="fas fa-arrow-left" onclick="closeScreen('method-screen')"></i> Select Method</h2>
+        <div class="card" style="margin-top:20px; padding:20px; text-align:left; border:1px solid #ddd" onclick="openScreen('input-screen')">🟢 EasyPaisa Transfer</div>
+        <div class="card" style="margin-top:10px; padding:20px; text-align:left; border:1px solid #ddd" onclick="openScreen('input-screen')">🟠 Other Wallets</div>
+    </div>
+
+    <div id="input-screen" class="overlay">
+        <h2 style="color:#900000"><i class="fas fa-arrow-left" onclick="closeScreen('input-screen')"></i> Details</h2>
+        <input type="number" id="ph" class="input-box" placeholder="Mobile Number" oninput="if(this.value.length > 11) this.value = this.value.slice(0,11);">
+        <input type="number" id="am" class="input-box" placeholder="Amount (Rs.)">
+        <button class="btn-red" onclick="openScreen('pin-screen')">Next</button>
+    </div>
+
+    <div id="pin-screen" class="overlay">
+        <h2 style="color:#900000">Enter PIN</h2>
+        <p>Please enter your 4-digit secure PIN</p>
+        <input type="password" maxlength="4" class="input-box" style="text-align:center; letter-spacing:15px" placeholder="****">
+        <button class="btn-red" onclick="triggerPrank()">Confirm Transaction</button>
+    </div>
+
+    <div id="loader"><div style="border:5px solid #f3f3f3; border-top:5px solid #900000; border-radius:50%; width:50px; height:50px; animation:spin 1s linear infinite"></div><p>Processing...</p></div>
+
+    <div id="prank-screen">
+        <h1 style="font-size:80px">😂</h1>
+        <h2 style="color:#ffcc00; padding:0 20px">Apni shakal daki ha 5 Lak wali?</h2>
+        <p style="opacity:0.8">Ahsan ke paas itne paise hote toh wo USA na hota?</p>
+        <button onclick="location.reload()" class="btn-red" style="width:200px; background:#ffcc00; color:#000">Back</button>
+    </div>
+
+    <script>
+        function openScreen(id) { document.getElementById(id).style.display = 'block'; }
+        function closeScreen(id) { document.getElementById(id).style.display = 'none'; }
+        function triggerPrank() {
+            document.getElementById('loader').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('prank-screen').style.display = 'flex';
+            }, 3000);
+        }
+    </script>
+    <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+</body>
+          </html>
